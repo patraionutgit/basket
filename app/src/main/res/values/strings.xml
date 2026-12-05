@@ -69,7 +69,10 @@
     <string name="join">Join</string>
     <string name="join_note">What is on your list now will be added to theirs.</string>
     <string name="shared_intro">Anyone who joins with this code sees and changes this list.</string>
-    <string name="people">%1$d people in this list</string>
+    <plurals name="people">
+        <item quantity="one">%1$d person in this list</item>
+        <item quantity="other">%1$d people in this list</item>
+    </plurals>
     <string name="send_code">Send the code</string>
     <string name="invite_text">Join my shopping list in Basket: open the app, menu → Share with someone, and enter the code %1$s</string>
     <string name="leave">Leave the shared list</string>

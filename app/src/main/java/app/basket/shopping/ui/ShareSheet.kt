@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -173,7 +174,7 @@ fun ShareSheet(store: ShoppingStore, sharing: Sharing?, members: Int, onDismiss:
                         )
                         if (members > 0) {
                             Text(
-                                stringResource(R.string.people, members),
+                                pluralStringResource(R.plurals.people, members, members),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                             )

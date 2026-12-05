@@ -69,7 +69,11 @@
     <string name="join">Intră</string>
     <string name="join_note">Ce ai acum pe listă va fi adăugat la lista lor.</string>
     <string name="shared_intro">Oricine intră cu acest cod vede și modifică lista.</string>
-    <string name="people">%1$d persoane în listă</string>
+    <plurals name="people">
+        <item quantity="one">%1$d persoană în listă</item>
+        <item quantity="few">%1$d persoane în listă</item>
+        <item quantity="other">%1$d de persoane în listă</item>
+    </plurals>
     <string name="send_code">Trimite codul</string>
     <string name="invite_text">Hai în lista mea de cumpărături din Basket: deschide aplicația, meniu → Partajează cu cineva, și introdu codul %1$s</string>
     <string name="leave">Ieși din lista comună</string>
