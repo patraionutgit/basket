@@ -30,6 +30,8 @@ data class Item(
     val category: Category = Category.OTHER,
     val checked: Boolean = false,
     val note: String = "",
+    /** Position in the week's list; a shared list is sorted by it (ties broken by id). */
+    val order: Long = 0,
 )
 
 /** Something bought before: feeds the suggestions and remembers the category the user chose. */

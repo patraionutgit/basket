@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// Basket shared lists. Paste this into Firebase console -> Firestore Database -> Rules -> Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Join codes: anyone signed in may look one up (but not list them all).
+    // A code can only be created, never overwritten, so a taken code is refused.
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['listId', 'owner'])
+        && request.resource.data.owner == request.auth.uid;
+    }
+
+    match /lists/{listId} {
+      function isMember() {
+        return signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/lists/$(listId)).data.members;
+      }
+
+      allow get: if signedIn() && request.auth.uid in resource.data.members;
+
+      // A new list starts with only its creator.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['members', 'code', 'createdAt'])
+        && request.resource.data.members == [request.auth.uid];
+
+      // Only the member list changes, and only by adding yourself (join with the code)
+      // or removing yourself (leave).
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+        && (
+          request.resource.data.members.toSet() == resource.data.members.toSet().union([request.auth.uid].toSet())
+          || resource.data.members.toSet().difference(request.resource.data.members.toSet()) == [request.auth.uid].toSet()
+        );
+
+      // Items and history: members only.
+      match /{collection}/{docId} {
+        allow read, write: if isMember();
+      }
+    }
+  }
+}

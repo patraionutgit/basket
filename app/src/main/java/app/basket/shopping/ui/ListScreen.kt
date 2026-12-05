@@ -41,6 +41,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -126,6 +127,9 @@ fun ListScreen() {
     var weekText by rememberSaveable { mutableStateOf(currentWeek.toString()) }
     val week = LocalDate.parse(weekText)
 
+    val sharing by store.sharing.collectAsStateWithLifecycle()
+    val members by store.members.collectAsStateWithLifecycle()
+    var showSharing by rememberSaveable { mutableStateOf(false) }
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
     var cartOpen by rememberSaveable { mutableStateOf(true) }
     var dismissedLeftovers by rememberSaveable { mutableStateOf("") }
@@ -200,6 +204,8 @@ fun ListScreen() {
                         cards = !cards
                         prefs.edit().putBoolean(PREF_CARDS, cards).apply()
                     },
+                    sharedWith = if (sharing != null) members else null,
+                    onSharing = { showSharing = true },
                     onWeek = { weekText = it.toString() },
                     onShare = { share(context, week, currentWeek, items) },
                     onClearChecked = {
@@ -274,6 +280,9 @@ fun ListScreen() {
             onDismiss = { editing = null },
         )
     }
+    if (showSharing) {
+        ShareSheet(store = store, sharing = sharing, members = members, onDismiss = { showSharing = false })
+    }
 }
 
 private fun deleteWithUndo(
@@ -326,6 +335,9 @@ private fun Header(
     hasBought: Boolean,
     cards: Boolean,
     onToggleView: () -> Unit,
+    /** People in the shared list, or null when the list is not shared. */
+    sharedWith: Int?,
+    onSharing: () -> Unit,
     onWeek: (LocalDate) -> Unit,
     onShare: () -> Unit,
     onClearChecked: () -> Unit,
@@ -346,6 +358,37 @@ private fun Header(
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (sharedWith != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Row(
+                        Modifier
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primaryContainer)
+                            .combinedClickable(onClick = onSharing)
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.ic_people),
+                            null,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            stringResource(R.string.shared_chip, sharedWith.coerceAtLeast(1)),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        )
+                    }
+                }
+            }
+            IconButton(onClick = onSharing) {
+                Icon(
+                    painterResource(R.drawable.ic_people),
+                    stringResource(if (sharedWith == null) R.string.share_with else R.string.shared_list),
+                    tint = if (sharedWith == null) LocalContentColor.current else MaterialTheme.colorScheme.primary,
+                )
             }
             IconButton(onClick = onToggleView) {
                 Icon(
@@ -359,6 +402,11 @@ private fun Header(
                     Icon(painterResource(R.drawable.ic_more), stringResource(R.string.menu))
                 }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(if (sharedWith == null) R.string.share_with else R.string.shared_list)) },
+                        leadingIcon = { Icon(painterResource(R.drawable.ic_people), null) },
+                        onClick = { menu = false; onSharing() },
+                    )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.share)) },
                         leadingIcon = { Icon(painterResource(R.drawable.ic_share), null) },

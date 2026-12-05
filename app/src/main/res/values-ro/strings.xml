@@ -28,7 +28,7 @@
     <string name="show_cards">Afișează ca cartonașe</string>
     <string name="show_list">Afișează ca listă</string>
     <string name="menu">Mai mult</string>
-    <string name="share">Trimite lista</string>
+    <string name="share">Trimite ca text</string>
     <string name="clear_checked">Șterge produsele luate</string>
     <string name="clear_all">Golește lista</string>
     <string name="share_title">Listă de cumpărături · %1$s</string>
@@ -58,4 +58,26 @@
     <string name="cat_household">Casă și curățenie</string>
     <string name="cat_personal">Îngrijire personală</string>
     <string name="cat_other">Altele</string>
+
+    <string name="share_with">Partajează cu cineva</string>
+    <string name="shared_list">Listă comună</string>
+    <string name="shared_chip">Comună · %1$d</string>
+    <string name="share_intro">Fă lista comună și trimite codul cuiva. Veți vedea amândoi aceeași listă pe telefoane și orice modificare apare la amândoi.</string>
+    <string name="create_shared">Creează o listă comună</string>
+    <string name="have_code">Ai primit un cod de la cineva?</string>
+    <string name="code">Cod</string>
+    <string name="join">Intră</string>
+    <string name="join_note">Ce ai acum pe listă va fi adăugat la lista lor.</string>
+    <string name="shared_intro">Oricine intră cu acest cod vede și modifică lista.</string>
+    <string name="people">%1$d persoane în listă</string>
+    <string name="send_code">Trimite codul</string>
+    <string name="invite_text">Hai în lista mea de cumpărături din Basket: deschide aplicația, meniu → Partajează cu cineva, și introdu codul %1$s</string>
+    <string name="leave">Ieși din lista comună</string>
+    <string name="leave_title">Ieși din lista comună?</string>
+    <string name="leave_body">Lista rămâne pe telefon așa cum e acum, dar modificările nu se mai sincronizează cu ceilalți.</string>
+    <string name="cancel">Anulează</string>
+    <string name="error_offline">Nu ai internet. Încearcă din nou când ești online.</string>
+    <string name="error_code">Nu există o listă cu acest cod. Verifică-l și încearcă din nou.</string>
+    <string name="error_not_allowed">Serverul nu e configurat încă: activează autentificarea anonimă și publică regulile Firestore în consola Firebase.</string>
+    <string name="error_other">Ceva n-a mers. Încearcă din nou.</string>
 </resources>

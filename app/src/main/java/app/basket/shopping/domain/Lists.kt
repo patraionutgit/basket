@@ -26,7 +26,7 @@ object Lists {
                 if (it.id == existing.id) it.copy(checked = false, quantity = quantity.ifBlank { it.quantity }) else it
             }
         } else {
-            items + Item(id = id, name = name.trim(), quantity = quantity.trim(), category = category)
+            items + Item(id = id, name = name.trim(), quantity = quantity.trim(), category = category, order = nextOrder(items))
         }
         return data.withWeek(week, newItems).remember(name, category, today, bump = existing == null)
     }
@@ -67,7 +67,8 @@ object Lists {
 
     /** Copies the [leftovers] of [from] to [to], with fresh ids. */
     fun carryOver(data: ShoppingData, from: LocalDate, to: LocalDate, newId: () -> String): ShoppingData {
-        val moved = leftovers(data, from, to).map { it.copy(id = newId(), checked = false) }
+        val start = nextOrder(data.items(to))
+        val moved = leftovers(data, from, to).mapIndexed { i, it -> it.copy(id = newId(), checked = false, order = start + i) }
         if (moved.isEmpty()) return data
         return data.withWeek(to, data.items(to) + moved)
     }
@@ -114,6 +115,8 @@ object Lists {
         }
         return if (weeks.size == data.weeks.size) data else data.copy(weeks = weeks)
     }
+
+    private fun nextOrder(items: List<Item>): Long = (items.maxOfOrNull { it.order } ?: 0) + 1
 
     private fun ShoppingData.withWeek(week: LocalDate, items: List<Item>) =
         copy(weeks = weeks + (weekStart(week).toString() to items))

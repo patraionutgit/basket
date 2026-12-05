@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 .kotlin/
+
+# Firebase project config (API key is restricted to this app, but keep it out of git anyway).
+/app/google-services.json

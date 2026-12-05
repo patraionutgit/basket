@@ -28,7 +28,7 @@
     <string name="show_cards">Show as cards</string>
     <string name="show_list">Show as list</string>
     <string name="menu">More</string>
-    <string name="share">Share list</string>
+    <string name="share">Send as text</string>
     <string name="clear_checked">Remove bought items</string>
     <string name="clear_all">Clear the whole list</string>
     <string name="share_title">Shopping list · %1$s</string>
@@ -58,4 +58,26 @@
     <string name="cat_household">Household</string>
     <string name="cat_personal">Personal care</string>
     <string name="cat_other">Other</string>
+
+    <string name="share_with">Share with someone</string>
+    <string name="shared_list">Shared list</string>
+    <string name="shared_chip">Shared · %1$d</string>
+    <string name="share_intro">Make this list shared and send the code to someone. You will both see the same list on your phones, and every change shows up on both.</string>
+    <string name="create_shared">Create a shared list</string>
+    <string name="have_code">Got a code from someone?</string>
+    <string name="code">Code</string>
+    <string name="join">Join</string>
+    <string name="join_note">What is on your list now will be added to theirs.</string>
+    <string name="shared_intro">Anyone who joins with this code sees and changes this list.</string>
+    <string name="people">%1$d people in this list</string>
+    <string name="send_code">Send the code</string>
+    <string name="invite_text">Join my shopping list in Basket: open the app, menu → Share with someone, and enter the code %1$s</string>
+    <string name="leave">Leave the shared list</string>
+    <string name="leave_title">Leave the shared list?</string>
+    <string name="leave_body">The list stays on this phone as it is now, but changes will no longer sync with the others.</string>
+    <string name="cancel">Cancel</string>
+    <string name="error_offline">No internet connection. Try again when you are online.</string>
+    <string name="error_code">No list with this code. Check it and try again.</string>
+    <string name="error_not_allowed">The server is not set up yet: turn on anonymous sign-in and publish the Firestore rules in the Firebase console.</string>
+    <string name="error_other">Something went wrong. Try again.</string>
 </resources>
