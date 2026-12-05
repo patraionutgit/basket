@@ -1,0 +1,15 @@
+*.iml
+.gradle/
+/local.properties
+# The Google Play upload key and its passwords: never in git.
+/keystore.properties
+*.jks
+*.keystore
+/.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/

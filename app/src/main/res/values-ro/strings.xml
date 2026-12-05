@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Basket</string>
+
+    <string name="this_week">Săptămâna aceasta</string>
+    <string name="next_week">Săptămâna viitoare</string>
+    <string name="last_week">Săptămâna trecută</string>
+    <string name="week_of">Săptămâna din %1$s</string>
+    <string name="previous_week">Săptămâna anterioară</string>
+    <string name="following_week">Săptămâna următoare</string>
+    <string name="back_to_this_week">Înapoi la săptămâna aceasta</string>
+    <string name="progress">%1$d din %2$d în coș</string>
+    <string name="all_done">Gata, ai luat tot!</string>
+
+    <string name="add_hint">Adaugă, ex. 2 lapte</string>
+    <string name="add">Adaugă</string>
+    <string name="frequent">Cumpărate des</string>
+
+    <string name="empty_title">Lista e goală</string>
+    <string name="empty_body">Scrie mai jos ce îți trebuie. Raionul se alege singur, iar o cantitate ca „2 lapte” sau „mere 1 kg” e recunoscută.</string>
+    <string name="gestures">Atinge un produs ca să-l pui în coș, ține apăsat ca să-l editezi, glisează la stânga ca să-l ștergi.</string>
+    <string name="leftovers">%1$d produse necumpărate săptămâna trecută</string>
+    <string name="add_them">Adaugă-le</string>
+
+    <string name="in_cart">În coș (%1$d)</string>
+    <string name="clear">Șterge</string>
+
+    <string name="menu">Mai mult</string>
+    <string name="share">Trimite lista</string>
+    <string name="clear_checked">Șterge produsele luate</string>
+    <string name="clear_all">Golește lista</string>
+    <string name="share_title">Listă de cumpărături · %1$s</string>
+
+    <string name="deleted">%1$s a fost șters</string>
+    <string name="cleared">Lista a fost golită</string>
+    <string name="cleared_checked">Produsele luate au fost șterse</string>
+    <string name="undo">Anulează</string>
+
+    <string name="edit_item">Editează produsul</string>
+    <string name="name">Nume</string>
+    <string name="quantity">Cantitate</string>
+    <string name="note">Notă</string>
+    <string name="section">Raion</string>
+    <string name="save">Salvează</string>
+    <string name="delete">Șterge</string>
+    <string name="forget">Uită sugestia</string>
+
+    <string name="cat_produce">Fructe și legume</string>
+    <string name="cat_bakery">Panificație</string>
+    <string name="cat_meat">Carne și pește</string>
+    <string name="cat_dairy">Lactate și ouă</string>
+    <string name="cat_pantry">Cămară</string>
+    <string name="cat_frozen">Congelate</string>
+    <string name="cat_snacks">Dulciuri și snacks</string>
+    <string name="cat_drinks">Băuturi</string>
+    <string name="cat_household">Casă și curățenie</string>
+    <string name="cat_personal">Îngrijire personală</string>
+    <string name="cat_other">Altele</string>
+</resources>

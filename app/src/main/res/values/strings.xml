@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Basket</string>
+
+    <string name="this_week">This week</string>
+    <string name="next_week">Next week</string>
+    <string name="last_week">Last week</string>
+    <string name="week_of">Week of %1$s</string>
+    <string name="previous_week">Previous week</string>
+    <string name="following_week">Following week</string>
+    <string name="back_to_this_week">Back to this week</string>
+    <string name="progress">%1$d of %2$d in the cart</string>
+    <string name="all_done">All done. Enjoy!</string>
+
+    <string name="add_hint">Add item, e.g. 2 milk</string>
+    <string name="add">Add</string>
+    <string name="frequent">Often bought</string>
+
+    <string name="empty_title">Nothing on the list yet</string>
+    <string name="empty_body">Type what you need below. Sections are picked for you, and a quantity like \"2 milk\" or \"apples 1 kg\" is understood.</string>
+    <string name="gestures">Tap an item to put it in the cart, hold it to edit, swipe left to delete.</string>
+    <string name="leftovers">%1$d items not bought last week</string>
+    <string name="add_them">Add them</string>
+
+    <string name="in_cart">In the cart (%1$d)</string>
+    <string name="clear">Clear</string>
+
+    <string name="menu">More</string>
+    <string name="share">Share list</string>
+    <string name="clear_checked">Remove bought items</string>
+    <string name="clear_all">Clear the whole list</string>
+    <string name="share_title">Shopping list · %1$s</string>
+
+    <string name="deleted">%1$s deleted</string>
+    <string name="cleared">List cleared</string>
+    <string name="cleared_checked">Bought items removed</string>
+    <string name="undo">Undo</string>
+
+    <string name="edit_item">Edit item</string>
+    <string name="name">Name</string>
+    <string name="quantity">Quantity</string>
+    <string name="note">Note</string>
+    <string name="section">Section</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="forget">Forget suggestion</string>
+
+    <string name="cat_produce">Fruit &amp; vegetables</string>
+    <string name="cat_bakery">Bakery</string>
+    <string name="cat_meat">Meat &amp; fish</string>
+    <string name="cat_dairy">Dairy &amp; eggs</string>
+    <string name="cat_pantry">Pantry</string>
+    <string name="cat_frozen">Frozen</string>
+    <string name="cat_snacks">Snacks &amp; sweets</string>
+    <string name="cat_drinks">Drinks</string>
+    <string name="cat_household">Household</string>
+    <string name="cat_personal">Personal care</string>
+    <string name="cat_other">Other</string>
+</resources>
