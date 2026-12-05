@@ -25,6 +25,8 @@
     <string name="in_cart">In the cart (%1$d)</string>
     <string name="clear">Clear</string>
 
+    <string name="show_cards">Show as cards</string>
+    <string name="show_list">Show as list</string>
     <string name="menu">More</string>
     <string name="share">Share list</string>
     <string name="clear_checked">Remove bought items</string>

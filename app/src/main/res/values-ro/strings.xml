@@ -25,6 +25,8 @@
     <string name="in_cart">În coș (%1$d)</string>
     <string name="clear">Șterge</string>
 
+    <string name="show_cards">Afișează ca cartonașe</string>
+    <string name="show_list">Afișează ca listă</string>
     <string name="menu">Mai mult</string>
     <string name="share">Trimite lista</string>
     <string name="clear_checked">Șterge produsele luate</string>

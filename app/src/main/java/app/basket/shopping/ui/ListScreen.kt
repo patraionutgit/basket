@@ -22,7 +22,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -125,6 +129,9 @@ fun ListScreen() {
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
     var cartOpen by rememberSaveable { mutableStateOf(true) }
     var dismissedLeftovers by rememberSaveable { mutableStateOf("") }
+    // List or cards: a device preference, kept across launches.
+    val prefs = remember { context.getSharedPreferences(PREFS, Context.MODE_PRIVATE) }
+    var cards by remember { mutableStateOf(prefs.getBoolean(PREF_CARDS, false)) }
 
     val items = data.items(week)
     val open = items.filter { !it.checked }
@@ -156,7 +163,22 @@ fun ListScreen() {
         },
         containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
-        LazyColumn(
+        // One grid for both looks: a single column for the list, cards side by side otherwise.
+        // Everything that is not an item spans the whole width.
+        val full: (LazyGridItemSpanScope.() -> GridItemSpan) = { GridItemSpan(maxLineSpan) }
+        @Composable
+        fun Entry(item: Item, modifier: Modifier) {
+            val onToggle = { change { Lists.toggle(it, week, item.id) } }
+            val onEdit = { editing = item.id }
+            val onDelete = { deleteWithUndo(scope, snackbar, context, store, week, items, item) }
+            if (cards) {
+                ItemCard(item, onToggle, onEdit, onDelete, modifier)
+            } else {
+                ItemRow(item, onToggle, onEdit, onDelete, modifier)
+            }
+        }
+        LazyVerticalGrid(
+            columns = if (cards) GridCells.Adaptive(150.dp) else GridCells.Fixed(1),
             // Clipped below the status bar, so the list never scrolls under the clock.
             modifier = Modifier.fillMaxSize().statusBarsPadding(),
             contentPadding = PaddingValues(
@@ -164,14 +186,20 @@ fun ListScreen() {
                 end = 16.dp,
                 bottom = padding.calculateBottomPadding() + 16.dp,
             ),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(if (cards) 10.dp else 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            item(key = "header") {
+            item(key = "header", span = full) {
                 Header(
                     week = week,
                     currentWeek = currentWeek,
                     hasItems = items.isNotEmpty(),
                     hasBought = bought.isNotEmpty(),
+                    cards = cards,
+                    onToggleView = {
+                        cards = !cards
+                        prefs.edit().putBoolean(PREF_CARDS, cards).apply()
+                    },
                     onWeek = { weekText = it.toString() },
                     onShare = { share(context, week, currentWeek, items) },
                     onClearChecked = {
@@ -183,10 +211,10 @@ fun ListScreen() {
                 )
             }
             if (items.isNotEmpty()) {
-                item(key = "progress") { Progress(bought.size, items.size) }
+                item(key = "progress", span = full) { Progress(bought.size, items.size) }
             }
             if (leftovers.isNotEmpty() && dismissedLeftovers != week.toString()) {
-                item(key = "leftovers") {
+                item(key = "leftovers", span = full) {
                     LeftoversCard(
                         count = leftovers.size,
                         onAdd = { change { Lists.carryOver(it, week.minusWeeks(1), week, ShoppingStore::newId) } },
@@ -195,22 +223,21 @@ fun ListScreen() {
                 }
             }
             if (items.isEmpty()) {
-                item(key = "empty") { EmptyState() }
+                item(key = "empty", span = full) { EmptyState() }
             }
-            for ((category, group) in open.groupBy { it.category }.toSortedMap()) {
-                item(key = "section:$category") { SectionHeader(category, group.size) }
-                items(group, key = { it.id }) { item ->
-                    ItemRow(
-                        item = item,
-                        onToggle = { change { Lists.toggle(it, week, item.id) } },
-                        onEdit = { editing = item.id },
-                        onDelete = { deleteWithUndo(scope, snackbar, context, store, week, items, item) },
-                        modifier = Modifier.animateItem(),
-                    )
+            if (cards) {
+                // Cards show their section's emoji, so they flow as one grid (still in section order)
+                // instead of leaving half-empty rows under each section title.
+                if (open.isNotEmpty()) item(key = "cards-top", span = full) { Spacer(Modifier.height(8.dp)) }
+                gridItems(open.sortedBy { it.category }, key = { it.id }) { item -> Entry(item, Modifier.animateItem()) }
+            } else {
+                for ((category, group) in open.groupBy { it.category }.toSortedMap()) {
+                    item(key = "section:$category", span = full) { SectionHeader(category, group.size) }
+                    gridItems(group, key = { it.id }) { item -> Entry(item, Modifier.animateItem()) }
                 }
             }
             if (bought.isNotEmpty()) {
-                item(key = "cart") {
+                item(key = "cart", span = full) {
                     CartHeader(
                         count = bought.size,
                         open = cartOpen,
@@ -221,15 +248,7 @@ fun ListScreen() {
                     )
                 }
                 if (cartOpen) {
-                    items(bought, key = { it.id }) { item ->
-                        ItemRow(
-                            item = item,
-                            onToggle = { change { Lists.toggle(it, week, item.id) } },
-                            onEdit = { editing = item.id },
-                            onDelete = { deleteWithUndo(scope, snackbar, context, store, week, items, item) },
-                            modifier = Modifier.animateItem(),
-                        )
-                    }
+                    gridItems(bought, key = { it.id }) { item -> Entry(item, Modifier.animateItem()) }
                 }
             }
         }
@@ -305,6 +324,8 @@ private fun Header(
     currentWeek: LocalDate,
     hasItems: Boolean,
     hasBought: Boolean,
+    cards: Boolean,
+    onToggleView: () -> Unit,
     onWeek: (LocalDate) -> Unit,
     onShare: () -> Unit,
     onClearChecked: () -> Unit,
@@ -324,6 +345,12 @@ private fun Header(
                     weekRange(week),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            IconButton(onClick = onToggleView) {
+                Icon(
+                    painterResource(if (cards) R.drawable.ic_view_list else R.drawable.ic_view_grid),
+                    stringResource(if (cards) R.string.show_list else R.string.show_cards),
                 )
             }
             var menu by remember { mutableStateOf(false) }
@@ -561,6 +588,89 @@ private fun ItemRow(
         }
     }
 }
+
+/** The card look of an item: section emoji on top, name, quantity; same gestures as the row. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun ItemCard(
+    item: Item,
+    onToggle: () -> Unit,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val state = rememberSwipeToDismissBoxState()
+    val shape = RoundedCornerShape(20.dp)
+    val container by animateColorAsState(
+        if (item.checked) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+        label = "card",
+    )
+    SwipeToDismissBox(
+        state = state,
+        enableDismissFromStartToEnd = false,
+        onDismiss = { if (it == SwipeToDismissBoxValue.EndToStart) onDelete() },
+        modifier = modifier,
+        backgroundContent = {
+            val color by animateColorAsState(
+                if (state.targetValue == SwipeToDismissBoxValue.EndToStart) MaterialTheme.colorScheme.error else Color.Transparent,
+                label = "swipe",
+            )
+            Box(
+                Modifier.fillMaxSize().clip(shape).background(color).padding(end = 16.dp),
+                contentAlignment = Alignment.CenterEnd,
+            ) {
+                Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.delete), tint = Color.White)
+            }
+        },
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .height(132.dp)
+                .clip(shape)
+                .background(container)
+                .combinedClickable(onClick = onToggle, onLongClick = onEdit)
+                .padding(14.dp),
+        ) {
+            Row(verticalAlignment = Alignment.Top) {
+                Text(
+                    item.category.emoji,
+                    style = MaterialTheme.typography.headlineMedium,
+                    modifier = Modifier.alpha(if (item.checked) 0.5f else 1f),
+                )
+                Spacer(Modifier.weight(1f))
+                Icon(
+                    painterResource(if (item.checked) R.drawable.ic_check_circle else R.drawable.ic_circle_outline),
+                    null,
+                    tint = if (item.checked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            Spacer(Modifier.weight(1f))
+            Text(
+                item.name,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                textDecoration = if (item.checked) TextDecoration.LineThrough else null,
+                color = if (item.checked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+            )
+            val details = listOf(item.quantity, item.note).filter { it.isNotBlank() }.joinToString(" · ")
+            if (details.isNotEmpty()) {
+                Text(
+                    details,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+private const val PREFS = "settings"
+private const val PREF_CARDS = "cards"
 
 @Composable
 private fun AddBar(suggestions: (String) -> List<String>, onAdd: (String) -> Unit) {
